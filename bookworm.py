@@ -3,6 +3,8 @@ import os
 import csv
 import argparse
 
+from tools_nlp import clean_text, normalize, obtenir_tag_wordnet, postag, tokenize
+
 BOOKS_DIR = "books"
 CATALOG_FILE  = "books/catalog/catalog.csv"
 
