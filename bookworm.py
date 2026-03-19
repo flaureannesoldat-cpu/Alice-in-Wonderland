@@ -5,7 +5,11 @@ import argparse
 import re
 from collections import Counter
 
+
+
 from tools_nlp import clean_text, normalize, obtenir_tag_wordnet, postag, tokenize
+from topics_f import topics, topics_lda
+
 
 BOOKS_DIR = "books"
 CATALOG_FILE  = "books/catalog/catalog.csv"
@@ -44,42 +48,8 @@ def download_book(book_id):
         print("Error downloading book")
         
         
-def topics(book_id):
-    filepath = f"{BOOKS_DIR}/{book_id}.txt"
-    
-    if not os.path.exists(filepath):
-        print(f"Error : {book_id} not found")
-    
-    with open(filepath, "r", encoding="utf-8") as f:
-        raw_text = f.read()
-        
-     
-    texte = clean_text(raw_text, lower=True)
-    morceau = re.split(r'chapter\s+[ivxlcdm]+[\.\s]*', texte)
-    
-    
-    milieu = len(morceau) // 2
-    
-    
-    chapters = morceau[milieu + 1:]
-    
-    dict_topics = {}
+
    
-    for i, t in enumerate(chapters, start=1):
-        
-        tokens = tokenize(t, punct=True, stop=True)
-        tokens_normalizes = normalize(tokens, use_stem=False)
-        
-        words_count = Counter(tokens_normalizes).most_common(10)
-        top_words = []
-        
-        for m in words_count:
-            top_words.append(m[0])
-        dict_topics[i] = top_words
-        
-    return dict_topics
-   
-    
 def display_help():
     print("help")
 
@@ -93,6 +63,9 @@ def main():
     # Core
     parser.add_argument("--lexdiv", type=int, help="Author's Linguistic style")
     parser.add_argument("--topics", type=int, help="Topic top 10 from each section")
+    parser.add_argument("--topics_lda", type=int, help="Topic with LDA model")
+    
+    
     args = parser.parse_args()
 
     if args.info:
@@ -106,6 +79,9 @@ def main():
         
     elif args.topics:
         print(topics(args.topics))
+        
+    elif args.topics_lda:
+        topics_lda(args.topics_lda)
         
     else:
         print("Use --help to get help.")
