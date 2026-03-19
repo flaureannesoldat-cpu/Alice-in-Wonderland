@@ -2,6 +2,8 @@ import requests
 import os
 import csv
 import argparse
+import re
+from collections import Counter
 
 from tools_nlp import clean_text, normalize, obtenir_tag_wordnet, postag, tokenize
 
@@ -40,7 +42,42 @@ def download_book(book_id):
 
     except requests.exceptions.RequestException:
         print("Error downloading book")
-
+        
+        
+def topics(book_id):
+    filepath = f"{BOOKS_DIR}/{book_id}.txt"
+    
+    if not os.path.exists(filepath):
+        print(f"Error : {book_id} not found")
+    
+    with open(filepath, "r", encoding="utf-8") as f:
+        raw_text = f.read()
+        
+     
+    texte = clean_text(raw_text)
+    
+    morceau = re.split(r'CHAPTER\s+[IVXLCDM]+[\.\s]*', texte)
+    milieu = len(morceau) // 2
+    
+    
+    chapters=morceau[milieu + 1:]
+    
+    dict_topics = {}
+   
+    for i, t in enumerate(chapters, start=1):
+        
+        tokens = tokenize(t, punct=True, stop=True)
+        
+        words_count = Counter(tokens).most_common(10)
+        top_words = []
+        
+        for m in words_count:
+            top_words.append(m[0])
+        dict_topics[i] = top_words
+        
+    return dict_topics
+   
+    
 def display_help():
     print("help")
 
@@ -53,7 +90,7 @@ def main():
     
     # Core
     parser.add_argument("--lexdiv", type=int, help="Author's Linguistic style")
-
+    parser.add_argument("--topics", type=int, help="Topic top 10 from each section")
     args = parser.parse_args()
 
     if args.info:
@@ -64,6 +101,10 @@ def main():
             print("Book not found")
     elif args.download:
         download_book(args.download)
+        
+    elif args.topics:
+        print(topics(args.topics))
+        
     else:
         print("Use --help to get help.")
 
