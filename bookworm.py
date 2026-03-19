@@ -8,7 +8,7 @@ from collections import Counter
 
 
 from tools_nlp import clean_text, normalize, obtenir_tag_wordnet, postag, tokenize
-from topics_f import topics, topics_lda
+from topics_f import topics, topics_lda, topics_lsa
 
 
 BOOKS_DIR = "books"
@@ -64,7 +64,7 @@ def main():
     parser.add_argument("--lexdiv", type=int, help="Author's Linguistic style")
     parser.add_argument("--topics", type=int, help="Topic top 10 from each section")
     parser.add_argument("--topics_lda", type=int, help="Topic with LDA model")
-    
+    parser.add_argument("--topics_lsa", type=int, help="Topic with LSA model")
     
     args = parser.parse_args()
 
@@ -82,6 +82,9 @@ def main():
         
     elif args.topics_lda:
         topics_lda(args.topics_lda)
+        
+    elif args.topics_lsa:
+        topics_lsa(args.topics_lsa)
         
     else:
         print("Use --help to get help.")

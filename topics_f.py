@@ -3,12 +3,13 @@ import os
 import csv
 import argparse
 import re
+from gensim import corpora
 from collections import Counter
 from tools_nlp import clean_text, normalize, obtenir_tag_wordnet, postag, tokenize
 import gensim
 from gensim.utils import simple_preprocess
 from gensim.parsing.preprocessing import STOPWORDS
-from gensim.models import CoherenceModel
+from gensim.models import CoherenceModel, LsiModel
 
 import nltk
 from nltk.stem.porter import *
@@ -55,6 +56,9 @@ def topics(book_id):
     return dict_topics
 
 
+#LDA, modèle probabiliste
+
+
 def topics_lda(book_id):
     filepath = f"{BOOKS_DIR}/{book_id}.txt"
     
@@ -79,8 +83,6 @@ def topics_lda(book_id):
         tokens_normalizes = normalize(tokens, use_stem=False)
         processed_chapters.append(tokens_normalizes)
         
-        
-        
     dictionary = gensim.corpora.Dictionary(processed_chapters)
     bow_corpus = [dictionary.doc2bow(doc) for doc in processed_chapters]
     lda_model = gensim.models.LdaMulticore(bow_corpus, num_topics = 5, id2word = dictionary, passes = 50)
@@ -95,3 +97,43 @@ def topics_lda(book_id):
     return topics_clean
 
 
+#LSA, modèle algèbrique
+
+def topics_lsa(book_id):
+    filepath = f"{BOOKS_DIR}/{book_id}.txt"
+    
+    if not os.path.exists(filepath):
+        print(f"Error : {book_id} not found")
+        return
+    
+    with open(filepath, "r", encoding="utf-8") as f:
+        raw_text = f.read()    
+        
+    #découpe et nettoyage du livre en chapitre
+    texte = clean_text(raw_text, lower=True)
+    morceau = re.split(r'chapter\s+[ivxlcdm]+[\.\s]*', texte)
+    milieu = len(morceau) // 2
+    chapters = morceau[milieu + 1:]
+    
+    #préparation des mots, pour chaque chapitre on netttoie
+    processed_chapters = []
+    for t in chapters:
+        
+        tokens = tokenize(t, punct=True, stop=True)
+        tokens_normalizes = normalize(tokens, use_stem=False)
+        processed_chapters.append(tokens_normalizes)
+       
+    dictionary = corpora.Dictionary(processed_chapters)
+    doc_term_matrix = [dictionary.doc2bow(doc) for doc in processed_chapters]
+    
+    
+    lsa_model =  LsiModel(doc_term_matrix, num_topics=5, id2word = dictionary)
+    
+    topics_clean = []
+    
+    for idx, topic in lsa_model.show_topics(formatted=False, num_words=10):
+        mots = [word[0] for word in topic]
+        topics_clean.append(mots)
+        print(f"Topic {idx + 1}: {', '.join(mots)}")
+        
+    return topics_clean
