@@ -54,21 +54,23 @@ def topics(book_id):
         raw_text = f.read()
         
      
-    texte = clean_text(raw_text)
+    texte = clean_text(raw_text, lower=True)
+    morceau = re.split(r'chapter\s+[ivxlcdm]+[\.\s]*', texte)
     
-    morceau = re.split(r'CHAPTER\s+[IVXLCDM]+[\.\s]*', texte)
+    
     milieu = len(morceau) // 2
     
     
-    chapters=morceau[milieu + 1:]
+    chapters = morceau[milieu + 1:]
     
     dict_topics = {}
    
     for i, t in enumerate(chapters, start=1):
         
         tokens = tokenize(t, punct=True, stop=True)
+        tokens_normalizes = normalize(tokens, use_stem=False)
         
-        words_count = Counter(tokens).most_common(10)
+        words_count = Counter(tokens_normalizes).most_common(10)
         top_words = []
         
         for m in words_count:
