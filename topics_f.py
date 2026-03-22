@@ -7,9 +7,7 @@ from gensim import corpora
 from collections import Counter
 from tools_nlp import clean_text, normalize, obtenir_tag_wordnet, postag, tokenize
 import gensim
-from gensim.utils import simple_preprocess
-from gensim.parsing.preprocessing import STOPWORDS
-from gensim.models import CoherenceModel, LsiModel
+from gensim.models import LsiModel
 
 import nltk
 from nltk.stem.porter import *

@@ -27,16 +27,26 @@ stop_words=set(["i", "me", "my", "myself", "we", "our", "ours", "ourselves", "yo
                 "just", "don", "should", "now"])   
 
 def clean_text(text, lower=False):
+    match_start = re.search(r'\*\*\* START.*?\*\*\*', text)
+    match_end = re.search(r'\*\*\* END.*?\*\*\*', text)
     
-    balise_debut='*** START'
-    balise_fin='*** END'
+    if match_start and match_end:
+        text = text[match_start.end():match_end.start()].strip()
+        
+
+    match_chap1 = re.search(r'CHAPTER\s+[I1]\.?', text, re.IGNORECASE)
+    if match_chap1:
+        text = text[match_chap1.start():]
+
+    # balise_debut='*** START'
+    # balise_fin='*** END'
     
-    debut_index=text.find(balise_debut)
-    fin_index=text.find(balise_fin)
+    # debut_index=text.find(balise_debut)
+    # fin_index=text.find(balise_fin)
     
-    if debut_index!=-1 and fin_index!=-1:
-        debut = text.find('\n', debut_index) + 1 
-        text = text[debut:fin_index].strip()
+    # if debut_index!=-1 and fin_index!=-1:
+    #     debut = text.find('\n', debut_index) + 1 
+    #     text = text[debut:fin_index].strip()
     if lower:
         text=text.lower()
     text=re.sub(r'\s+', ' ', text)
