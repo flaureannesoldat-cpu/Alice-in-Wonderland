@@ -6,6 +6,12 @@ BOOKS_DIR = "books"
 CATALOG_FILE = "books/catalog/catalog.csv"
 
 def run(book_id):
+    display_metrics(book_id)
+
+def display_metrics(book_id):
+    print(json.dumps(get_metrics(book_id), indent=2))
+
+def get_metrics(book_id):
     with open(f"{BOOKS_DIR}/{book_id}.txt", encoding='utf-8') as f:
         txt = f.read()
 
@@ -28,6 +34,5 @@ def run(book_id):
             "mwf": mwf
         }
 
-        print(json.dumps(res, indent=2))
         return res
     return None

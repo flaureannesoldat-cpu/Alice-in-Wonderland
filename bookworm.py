@@ -1,16 +1,17 @@
 import argparse
-from lib import summarize, lexdiv, scrapper
+from lib import summarize, lexdiv, scrapper, card
 
 def main():
     parser = argparse.ArgumentParser()
 
     # Boostrap (dl/info)
-    parser.add_argument("--info", type=int, help="Get book info")
-    parser.add_argument("--download", type=int, help="Download book")
+    parser.add_argument("--info", type=int, help="Get book info.")
+    parser.add_argument("--download", type=int, help="Download book.")
 
     # Core
-    parser.add_argument("--lexdiv", type=int, help="Author's Linguistic style")
-    parser.add_argument("--summarize", type=int, help="Summarize a book")
+    parser.add_argument("--lexdiv", type=int, help="Author's Linguistic style.")
+    parser.add_argument("--summarize", type=int, help="Summarize a book.")
+    parser.add_argument("--card", type=int, help="Gathers information about a book.")
 
     args = parser.parse_args()
 
@@ -26,6 +27,8 @@ def main():
         lexdiv.run(args.lexdiv)
     elif args.summarize:
         summarize.run(args.summarize)
+    elif args.card:
+        card.run(args.card)
     else:
         print("Use --help to get help.")
 
