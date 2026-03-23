@@ -1,0 +1,6 @@
+requests==2.32.3
+urllib3<2
+charset-normalizer<3
+chardet<4
+sumy
+nltk
