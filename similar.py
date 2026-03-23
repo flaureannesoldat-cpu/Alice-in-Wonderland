@@ -1,7 +1,8 @@
-
 import os
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.cluster import KMeans
+
 
 from tools_nlp import clean_text, normalize, tokenize
 
@@ -52,13 +53,8 @@ def download_corpus(corpus):
         if not os.path.exists(filepath):
             download_book(c)
      
-     
-     
-     
-     
-            
-def similary(book_id):
-    download_corpus(corpus)    
+def tfidf_matrix():
+    download_corpus(corpus)  
     texte_corpus = []
     for c in corpus.keys():
         filepath = f"{BOOKS_DIR}/{c}.txt"
@@ -73,26 +69,50 @@ def similary(book_id):
         contenu = " ".join(words_normalize)
         # CATEGORY_WEIGHT = 200
         # contenu = " ".join(words_normalize) + (" " + categories[c]) * CATEGORY_WEIGHT
-        texte_corpus.append(contenu)
-
+        texte_corpus.append(contenu)    
     tfidf = TfidfVectorizer(max_df=0.6, min_df=2, ngram_range=(1,2))
     result = tfidf.fit_transform(texte_corpus)
-
+        
+    return result
+        
+            
+def similary(book_id):
+    result = tfidf_matrix()
     matrice_similar = cosine_similarity(result)
     
     liste_id = list(corpus.keys())
     index_cible = liste_id.index(book_id)
-    
     score = matrice_similar[index_cible]
     
     x = list(zip(score, corpus))
-    
     final = sorted(x, reverse=True)
     
     reco = []
-    
     for score, id_book in final[1:6]:
         title = corpus[id_book]
         reco.append(title)
         
     return reco
+
+def cluster_kmeans(num_clusters = 3):
+    result = tfidf_matrix()
+    model_kmeans = KMeans(n_clusters=num_clusters, random_state=42)
+    
+    model_kmeans.fit(result)
+    labels = model_kmeans.labels_
+    
+    clusters = {}
+    
+    for book_id, cluster_num in zip(corpus.keys(), labels):
+        titre = corpus[book_id]
+        
+        if cluster_num not in clusters:
+            clusters[cluster_num] = []
+            
+        clusters[cluster_num].append(titre)
+        
+    for cluster_num, liste_titres in sorted(clusters.items()):
+        print(f"\n GROUPE {cluster_num + 1} :")
+        for titre in liste_titres:
+            print(f"  - {titre}")
+    return clusters 
