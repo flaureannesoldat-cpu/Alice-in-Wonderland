@@ -3,9 +3,10 @@ from sumy.parsers.plaintext import PlaintextParser
 from sumy.nlp.tokenizers import Tokenizer
 from sumy.summarizers.lsa import LsaSummarizer
 import nltk
+nltk.download('punkt_tab', quiet=True)
 
 def get_gutenberg(book_id):
-    url = f"https://www.gutenberg.org/cache/epub/{book_id}/pg{book_id}-0.txt"
+    url = f"https://www.gutenberg.org/cache/epub/{book_id}/pg{book_id}.txt"
     req = urllib.request.urlopen(url).read().decode('utf-8')
     return req
 
