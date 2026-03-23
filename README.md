@@ -1,5 +1,3 @@
-# Alice in Wonderland
-
 ![banner](banner.png)
 
 ## Project's Goal
