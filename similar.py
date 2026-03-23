@@ -3,7 +3,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.cluster import KMeans
 import matplotlib.pyplot as plt
-
+from scipy.cluster.hierarchy import dendrogram, linkage
 
 from tools_nlp import clean_text, normalize, tokenize
 
@@ -139,4 +139,28 @@ def plot_elbow_method():
     plt.grid(True)      
     
     plt.savefig("Diagram/graph_coude.png")
+    plt.show()
+    
+    
+def plot_dendrogram():
+    result = tfidf_matrix()
+    matrice = result.toarray()
+
+    titres = [corpus[book_id] for book_id in corpus.keys()]
+    Z = linkage(matrice, method='ward')
+    
+
+    plt.figure(figsize=(12, 8))
+    plt.title("Clustering Hiérarchique des Livres (Dendrogramme)", fontsize=16)
+    plt.ylabel("Distance mathématique (Ward)", fontsize=12)
+    
+    dendrogram(
+        Z,
+        labels=titres,
+        leaf_rotation=90.,
+        color_threshold=1.5 
+    )
+    
+    plt.tight_layout()
+    plt.savefig("Diagram/dendrogramme.png")
     plt.show()
