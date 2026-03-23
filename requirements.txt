@@ -5,4 +5,5 @@ chardet<4
 sumy
 numpy
 nltk
-json
+scikit-learn
+gensim

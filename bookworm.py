@@ -1,5 +1,5 @@
 import argparse
-from lib import summarize, lexdiv, scrapper, card
+from lib import summarize, lexdiv, scrapper, card, similar, topics_f
 
 def main():
     parser = argparse.ArgumentParser()
@@ -12,6 +12,8 @@ def main():
     parser.add_argument("--lexdiv", type=int, help="Author's Linguistic style.")
     parser.add_argument("--summarize", type=int, help="Summarize a book.")
     parser.add_argument("--card", type=int, help="Gathers information about a book.")
+    parser.add_argument("--similar", type=int, help="Find similar books.")
+    parser.add_argument("--topics", type=int, help="Extract topics from a book.")
 
     args = parser.parse_args()
 
@@ -29,6 +31,10 @@ def main():
         summarize.run(args.summarize)
     elif args.card:
         card.run(args.card)
+    elif args.similar:
+        similar.run(args.similar)
+    elif args.topics:
+        topics_f.run(args.topics)
     else:
         print("Use --help to get help.")
 
