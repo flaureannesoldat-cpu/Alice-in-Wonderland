@@ -1,1 +1,5 @@
-# Alic in Wonderland
+# Alice in Wonderland
+
+## Goal's Project
+
+## Installation & Running

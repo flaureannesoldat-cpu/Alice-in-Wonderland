@@ -5,3 +5,4 @@ chardet<4
 sumy
 numpy
 nltk
+json
