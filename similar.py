@@ -2,6 +2,7 @@ import os
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
 
 
 from tools_nlp import clean_text, normalize, tokenize
@@ -116,3 +117,26 @@ def cluster_kmeans(num_clusters = 3):
         for titre in liste_titres:
             print(f"  - {titre}")
     return clusters 
+
+
+def plot_elbow_method():
+    result = tfidf_matrix()
+    inertias = []
+    K_range = range(1, 11) 
+    
+    for k in K_range:
+        modele_kmeans = KMeans(n_clusters=k, random_state=42)
+        modele_kmeans.fit(result)
+        inertias.append(modele_kmeans.inertia_)
+        
+    plt.figure(figsize=(8, 5))
+    plt.plot(K_range, inertias, marker='o', linestyle='--', color='b')
+    
+    plt.title("Méthode du Coude pour le clustering des livres")
+    plt.xlabel("Nombre de clusters (K)")
+    plt.ylabel("Inertie (WCSS)")
+    plt.xticks(K_range) 
+    plt.grid(True)      
+    
+    plt.savefig("Diagram/graph_coude.png")
+    plt.show()
