@@ -9,7 +9,7 @@ from collections import Counter
 
 from tools_nlp import clean_text, normalize, obtenir_tag_wordnet, postag, tokenize
 from topics_f import topics, topics_lda, topics_lsa
-from similar import similary
+from similar import similary, cluster_kmeans, plot_elbow_method, plot_dendrogram
 
 BOOKS_DIR = "books"
 CATALOG_FILE  = "books/catalog/catalog.csv"
@@ -66,7 +66,9 @@ def main():
     parser.add_argument("--topics_lda", type=int, help="Topic with LDA model")
     parser.add_argument("--topics_lsa", type=int, help="Topic with LSA model")
     parser.add_argument("--similar", type=int, help="Books similar")
-    
+    parser.add_argument("--kmeans", action='store_true', help="Groups books in category")
+    parser.add_argument("--elbow", action="store_true", help="Graphique de la méthode du coude pour K-Means")
+    parser.add_argument("--tree", action="store_true", help="Dendrogramme (Clustering Hiérarchique)")
     
     args = parser.parse_args()
 
@@ -90,7 +92,16 @@ def main():
         
     elif args.similar:
         print(similary(args.similar))
+    
+    elif args.kmeans:
+        cluster_kmeans(num_clusters=3)
         
+    elif args.elbow:
+        plot_elbow_method()
+        
+    elif args.tree:
+        plot_dendrogram()
+    
     else:
         print("Use --help to get help.")
 
