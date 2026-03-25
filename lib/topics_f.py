@@ -132,7 +132,7 @@ def topics_lsa(book_id):
     for idx, topic in lsa_model.show_topics(formatted=False, num_words=10):
         mots = [word[0] for word in topic]
         topics_clean.append(mots)
-        print(f"Topic {idx + 1}: {', '.join(mots)}")
+        print(f"Topic {idx + 1}: {', '.joine(mots)}")
 
     return topics_clean
 

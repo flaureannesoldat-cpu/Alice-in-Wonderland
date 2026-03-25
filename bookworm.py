@@ -1,5 +1,5 @@
 import argparse
-from lib import summarize, lexdiv, scrapper, card, similar, topics_f
+from lib import summarize, lexdiv, scrapper, card, similar, topics_f, entities
 
 def main():
     parser = argparse.ArgumentParser()
