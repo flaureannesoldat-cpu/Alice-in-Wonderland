@@ -14,6 +14,7 @@ def main():
     parser.add_argument("--card", type=int, help="Gathers information about a book.")
     parser.add_argument("--similar", type=int, help="Find similar books.")
     parser.add_argument("--topics", type=int, help="Extract topics from a book.")
+    parser.add_argument("--entities", type=int, help="Extract named entities from a book.")
 
     args = parser.parse_args()
 
@@ -35,6 +36,8 @@ def main():
         similar.run(args.similar)
     elif args.topics:
         topics_f.run(args.topics)
+    elif args.entities:
+        entities.run(args.entities)
     else:
         print("Use --help to get help.")
 
