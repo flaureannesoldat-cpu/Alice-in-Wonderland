@@ -4,12 +4,23 @@ NLP-based system for analyzing literature from Project Gutenberg using topic mod
 
 # Project structure
 ```
+├── lib/
+│   ├── __init__.py
+│   ├── card.py
+│   ├── entities.py
+│   ├── lexdiv.py
+│   ├── scrapper.py
+│   ├── similar.py
+│   ├── summarize.py
+│   ├── tools_nlp.py
+│   └── topics_f.py
+├── books/
+├── venv/
+├── .gitignore
+├── banner.png
 ├── bookworm.py      # Main entry point
-├── tools_nlp.py     # Text processing utilities
-├── topics_f.py      # Topic extraction (LDA, LSA)
-├── similar.py       # Similarity & clustering
-├── books/           # Downloaded texts
-└── Diagram/         # Visualization outputs
+├── README.md
+├── requirements.txt
 ```
 # How to run the components
 # Get book info
