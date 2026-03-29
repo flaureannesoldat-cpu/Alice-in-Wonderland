@@ -3,7 +3,7 @@
 NLP-based system for analyzing literature from Project Gutenberg using topic modeling, similarity analysis, and clustering.
 
 # Project structure
-.
+
 ├── bookworm.py      # Main entry point
 ├── tools_nlp.py     # Text processing utilities
 ├── topics_f.py      # Topic extraction (LDA, LSA)
